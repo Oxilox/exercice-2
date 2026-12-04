@@ -34,3 +34,14 @@ jobs:
 
       - name: Scan secrets
         run: docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:v8.21.2 detect --source=/repo --verbose
+
+  audit:
+      runs-on: ubuntu-latest
+      steps:
+        - uses: actions/checkout@v4
+
+        - uses: actions/setup-node@v4
+          with:
+            node-version: "20"
+
+        - run: npm audit --audit-level=high
