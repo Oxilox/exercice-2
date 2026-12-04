@@ -1,0 +1,24 @@
+# Exercice 2 — ce workflow contient 4 erreurs.
+# Ne le réécrivez pas de zéro : faites-le passer au vert
+# en lisant ce que GitHub vous montre, une erreur à la fois.
+
+name: ci
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "16"
+      - run: npm ci
+      - run: npm run linter
+      - run: npm test

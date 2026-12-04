@@ -1,0 +1,13 @@
+{
+  "name": "exercice-2",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lab de séance DevOps — premier workflow GitHub Actions (MémoAtelier)",
+  "scripts": {
+    "lint": "node --check src/notes.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
